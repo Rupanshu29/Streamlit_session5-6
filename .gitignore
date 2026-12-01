@@ -1,0 +1,8 @@
+# virtual environments
+fresh_env/
+venv/
+.venv/
+
+# python files
+__pycache__/
+*.pyc

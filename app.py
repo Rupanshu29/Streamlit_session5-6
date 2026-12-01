@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -56,3 +57,10 @@ if submitted:
         price = model.predict(X)[0]
         price = max(round(price / 100) * 100, 0)
         st.success("Estimated price: Rs " + inr(price))
+
+        # likely range from the predictions of every tree in the forest
+        tree_preds = np.array([tree.predict(X.to_numpy())[0] for tree in model.estimators_])
+        low, high = np.percentile(tree_preds, [10, 90])
+        low = max(round(low / 100) * 100, 0)
+        high = max(round(high / 100) * 100, 0)
+        st.write("Likely range: Rs " + inr(low) + " to Rs " + inr(high))
