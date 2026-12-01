@@ -2,7 +2,7 @@
 
 Estimates the price of a used two-wheeler from its age, kilometres driven, engine size and number of owners.
 
-Live app: ADD YOUR STREAMLIT COMMUNITY CLOUD URL HERE
+Live app: https://appsession6.streamlit.app/
 
 ## Run it on your computer
 
